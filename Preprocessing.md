@@ -16,7 +16,7 @@ There are two preprocessing scripts - one written in MATLAB and the other using 
 
 ## MATLAB Script
 
-1. To access this script, go to the filepath 'MATLAB/preprocess_self.py'.
+1. To access this script, go to the filepath 'MATLAB/preprocess_self.m'.
 
 2. Similar steps are run as the Python Script above.
 
