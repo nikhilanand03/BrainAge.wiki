@@ -1,3 +1,15 @@
+Two separate feature extractions were carried out - one directly from the dataset files on MATLAB and the other from functional connectivity matrices extracted from the EEG data. Both of these have been outlined below.
+
+## Functional Connectivity Graph Features (Python)
+
+1. Various graph features were extracted from the functional connectivity matrices, ie, Degree Centrality, Betweenness Centrality and Eigenvector centrality. 
+
+2. This was done for graphs made from 17 different 31 x 31 connectivity matrices, corresponding to the 17 bands, where 31 is the number of channels.
+
+3. To access the notebook (with a step-by-step explanation), go to the filepath 'fconn_feature_extract.ipynb'.
+
+## Amplitude and Spectral Domain Features (MATLAB)
+
 Various features were extracted from the data, such as amplitude domain features and spectral domain features. Before this, the preprocessed data is divided into epochs.
 
 1. To access the epoching code, go to the filepath 'MATLAB/divide_epochs.m'.
@@ -46,4 +58,3 @@ relPowFeatures(ch, 7) = (gammaPower + betaPower) / (deltaPower + alphaPower);
 ```
 
 9. All features are exported into the relevant folders. To access these data folders, go to the filepath 'MATLAB/exports'.
-
