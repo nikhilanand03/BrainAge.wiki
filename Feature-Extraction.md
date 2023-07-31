@@ -58,3 +58,5 @@ relPowFeatures(ch, 7) = (gammaPower + betaPower) / (deltaPower + alphaPower);
 ```
 
 9. All features are exported into the relevant folders. To access these data folders, go to the filepath 'MATLAB/exports'.
+
+10. The feature extraction was run on the first 152 subjects as well. To access the exported amplitude domain, spectral domain, and relative power features, go to the folder 'model_other_features/exports'.
