@@ -44,5 +44,42 @@ These results show us that the model has been able to generate an accurate funct
 
 This shows that there is some amount of overfitting done by the model to the training data, reducing the generalisability of the model.
 
+## Random Forest Regressor (adding noise to labels) and Linear Correction
 
+1. To access the code, go to the filepath 'model_for_connectivity/modelling_RF.ipynb'.
 
+2. A noise with a standard deviation of 'sigma' was added to the age labels.
+
+3. A grid search was performed using sigma and n_estimators (number of estimators in the Random Forest Regressor) as the variables. Results were plotted, the the optimum values were found at sigma = 1.5 and n_estimators = 100.
+
+<img width="531" alt="image" src="https://github.com/nikhilanand03/BrainAge/assets/75153414/2f2eda91-84e3-488b-a8d0-3f5755805f23">
+
+4. Based on the train data, the slope and intercept of the correlation between actual and predicted age was determined, and this was added as a bias to the test data, allowing for a small improvement in test MAE. (MAE = 8.64 years)
+
+## Random Forest Regressor with Data Augmentation
+
+1. To access the code, go to the filepath 'model_for_connectivity/modelling_aug_RF.ipynb'.
+
+2. The data was first divided into train and test sets. Following this, a K-fold cross validation was carried out where the train set was divided into train and validation sets.
+
+3. The final train set was augmented with extra data points by adding noise with a standard deviation of sigma to the features and labels.
+
+4. Finally the augmented data was fit to the Random Forest Regressor and K-fold validation errors were obtained. Overall, an average validation error of 10 years was noted.
+
+5. Different values of n_estimators, max_depth and min_samples_split parameters were tried to reduce overfitting, but with no success.
+
+## Using alternate feature sets
+
+The same model architecture was tried with alternate sets of features to test the performance on the model.
+
+1. To access the code that uses the entire functional connectivity matrix as the feature set, go to the filepath 'model_conn_wo_centrality/modelling_wo_centrality.ipynb'.
+
+2. To access the code that uses both the functional connectivity matrix and the amplitude domain and spectral domain features, go to the filepath 'model_other_features/model_conn_exports.ipynb'.
+
+3. To access the code that uses only the amplitude domain and spectral domain features, go to the filepath 'model_other_features/model_no_conn.ipynb'.
+
+4. A quick glance through the section "Random Forest Regressor with Data Augmentation" should clarify some key ideas about the model architecture used in all 3 codes.
+
+5. Validation MAE settled at around 10 years for the 1st and 2nd code (not a marked improvement).
+
+6. While using only amplitude and spectral domain features, results were fairly good over multiple runs, with an MAE of 7 years.
